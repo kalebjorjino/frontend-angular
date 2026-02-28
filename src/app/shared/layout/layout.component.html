@@ -1,0 +1,67 @@
+<ng-container *ngIf="{ mobile: isMobile$ | async } as state">
+<mat-sidenav-container class="app-shell" fullscreen>
+  <!-- ── SIDENAV ─────────────────────────────── -->
+  <mat-sidenav #drawer
+    [mode]="state.mobile ? 'over' : 'side'"
+    [opened]="!state.mobile"
+    class="sidenav">
+    <div class="sidenav-top">
+      <mat-icon class="sidenav-icon">directions_car</mat-icon>
+      <span class="sidenav-user">{{ auth.currentUser() | uppercase }}</span>
+      <span class="sidenav-role">Administrador</span>
+    </div>
+    <mat-divider></mat-divider>
+    <mat-nav-list dense>
+      <h3 matSubheader>PRINCIPAL</h3>
+      <a mat-list-item routerLink="/principal" routerLinkActive="active"
+         (click)="state.mobile && drawer.close()">
+        <mat-icon matListItemIcon>home</mat-icon>
+        <span matListItemTitle>Principal</span>
+      </a>
+      <mat-divider></mat-divider>
+      <h3 matSubheader>LICENCIAS DE CONDUCIR</h3>
+      <a mat-list-item routerLink="/escuelas" routerLinkActive="active"
+         (click)="state.mobile && drawer.close()">
+        <mat-icon matListItemIcon>school</mat-icon>
+        <span matListItemTitle>Escuelas de conductores</span>
+      </a>
+      <mat-divider></mat-divider>
+      <h3 matSubheader>ADMINISTRACIÓN</h3>
+      <a mat-list-item routerLink="/departamentos" routerLinkActive="active"
+         (click)="state.mobile && drawer.close()">
+        <mat-icon matListItemIcon>location_city</mat-icon>
+        <span matListItemTitle>Departamentos</span>
+      </a>
+      <a mat-list-item routerLink="/provincias" routerLinkActive="active"
+         (click)="state.mobile && drawer.close()">
+        <mat-icon matListItemIcon>map</mat-icon>
+        <span matListItemTitle>Provincias</span>
+      </a>
+      <a mat-list-item routerLink="/distritos" routerLinkActive="active"
+         (click)="state.mobile && drawer.close()">
+        <mat-icon matListItemIcon>place</mat-icon>
+        <span matListItemTitle>Distritos</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <!-- ── CONTENT ──────────────────────────────── -->
+  <mat-sidenav-content>
+    <!-- Toolbar -->
+    <mat-toolbar color="primary" class="toolbar">
+      <button mat-icon-button (click)="drawer.toggle()" matTooltip="Menú">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="toolbar-title">Licencias de conducir</span>
+      <span class="spacer"></span>
+      <span class="toolbar-user">{{ auth.currentUser() }}</span>
+      <button mat-icon-button (click)="logout()" matTooltip="Cerrar sesión">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </mat-toolbar>
+    <!-- Router page -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+</ng-container>
